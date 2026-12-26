@@ -68,15 +68,18 @@ above includes it too.
 
 ### Icons
 
-Done — the icon set is generated from `assets/logo.png` via
-`tauri icon`:
+Done — the icon set is generated from `assets/logo.svg` via
+`tauri icon`. Sizes up to 32 px use `assets/logo-small.svg`, a simpler
+drawing with a larger bolt, so they stay readable:
 
 - `icons/32x32.png`, `128x128.png`, `128x128@2x.png` (generic)
 - `icons/icon.icns` (macOS)
 - `icons/icon.ico` (kept for future Windows builds)
 
-Regenerate with `npx @tauri-apps/cli icon ../../assets/logo.png` from
-`crates/reenergyse-app/`. `bundle.active` is `true` in
+Regenerate with `npx @tauri-apps/cli icon ../../assets/logo.svg` from
+`crates/reenergyse-app/`. That command uses one drawing for every size,
+so the small sizes inside `32x32.png`, `icon.icns` and `icon.ico` then
+need replacing with ones made from `logo-small.svg`. `bundle.active` is `true` in
 `crates/reenergyse-app/tauri.conf.json`.
 
 ### macOS signing + notarization
