@@ -180,6 +180,27 @@ if [[ -d "$BUNDLE_DIR/macos" ]]; then
   fi
 fi
 
+# Skip bundle_dmg.sh's cosmetic Finder step. It scripts Finder to arrange
+# the icons in the DMG window, and when Finder stalls or keeps the volume
+# busy the whole bundle fails even though the .app is fine. Tauri skips
+# that step when CI=true. The DMG still contains the app and the
+# Applications shortcut. Run `CI=false ./build.sh` to get the styling.
+export CI="${CI:-true}"
+
+# Rust embeds source paths in the binary (for panic messages), which would
+# publish the builder's username. Map them to neutral names. The encoded
+# form is separated by 0x1f, so paths containing spaces work.
+if [[ -z "${RUSTFLAGS:-}" && -z "${CARGO_ENCODED_RUSTFLAGS:-}" ]]; then
+  CARGO_DIR="${CARGO_HOME:-$HOME/.cargo}"
+  SEP=$'\x1f'
+  CARGO_ENCODED_RUSTFLAGS="--remap-path-prefix=$HOME=/home"
+  CARGO_ENCODED_RUSTFLAGS+="${SEP}--remap-path-prefix=${RUSTUP_HOME:-$HOME/.rustup}=/rustup"
+  CARGO_ENCODED_RUSTFLAGS+="${SEP}--remap-path-prefix=$CARGO_DIR=/cargo"
+  CARGO_ENCODED_RUSTFLAGS+="${SEP}--remap-path-prefix=$CARGO_DIR/registry/src=/deps"
+  CARGO_ENCODED_RUSTFLAGS+="${SEP}--remap-path-prefix=$PWD=/src"
+  export CARGO_ENCODED_RUSTFLAGS
+fi
+
 echo "==> cargo tauri build (--no-default-features, aarch64-apple-darwin)"
 # `cargo tauri build` runs the bundler. The `--bundles app,dmg`
 # limit keeps us from producing `.app.tar.gz` archives the local

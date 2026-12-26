@@ -4,8 +4,8 @@
 distributable installers the project uses Tauri's bundler, run locally
 through `./build.sh`.
 
-This repository publishes no pre-built bundles and has no release or CI
-workflow. The original project's GitHub Actions files are not included.
+The macOS `.dmg` on the GitHub Releases page is built locally with this
+script and uploaded by hand; there is no release or CI workflow. The original project's GitHub Actions files are not included.
 The build script targets Apple Silicon macOS only.
 
 ## Prerequisites for local builds

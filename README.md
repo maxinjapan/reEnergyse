@@ -65,11 +65,15 @@ The full lists are in the [macOS changelog](macos/CHANGELOG.md) and the [Windows
 
 ## Building and installing
 
-There are no ready-made downloads, so you need to build the app yourself.
+There is a ready-made download for macOS. For Windows, you need to build the app yourself.
 
 ### macOS
 
-You need Rust 1.82 or later, Node.js 20.19+ or 22.12+, npm and the Tauri CLI. The build script does not support Intel Macs.
+**Download:** get the `.dmg` from the [Releases page](https://github.com/maxinjapan/reEnergyse/releases), open it and drag reEnergyse to Applications. It runs on Apple Silicon Macs (M1 or later) with macOS 11 or later.
+
+The app is not signed with an Apple Developer ID, so macOS blocks the first launch. Try to open it once, then go to **System Settings → Privacy & Security**, scroll down and choose **Open Anyway**.
+
+**Build it yourself:** you need Rust 1.82 or later, Node.js 20.19+ or 22.12+, npm and the Tauri CLI. The build script does not support Intel Macs.
 
 ```sh
 git clone https://github.com/maxinjapan/reEnergyse
@@ -80,7 +84,7 @@ cargo install tauri-cli --version "^2.0.0"
 ./build.sh --dev       # or build and run directly
 ```
 
-The bundle ends up in `macos/target/aarch64-apple-darwin/release/bundle/`. It has no Developer ID signature, so macOS may block the first launch: right-click the app and choose **Open**, or allow it under **System Settings → Privacy & Security**.
+The bundle ends up in `macos/target/aarch64-apple-darwin/release/bundle/`. If macOS blocks the first launch, allow it as described above.
 
 macOS also asks for **Local Network** access when the tablet first connects. Allow it, or the app cannot reach the tablet. [PACKAGING.md](macos/PACKAGING.md) covers signing.
 
