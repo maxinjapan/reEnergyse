@@ -1,0 +1,28 @@
+[package]
+name = "reenergyse-sync"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "reEnergyse sync engine: orchestrates device <-> library transfers."
+
+[dependencies]
+reenergyse-core = { path = "../reenergyse-core" }
+reenergyse-device = { path = "../reenergyse-device" }
+
+futures = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+async-trait = { workspace = true }
+tempfile = { workspace = true }
+tokio = { workspace = true, features = ["macros", "rt"] }
+secrecy = { workspace = true }
+# Tests reach for `FakeDevice` via the `fake` feature, plus `ssh` for
+# the smoke test against a real tablet.
+reenergyse-device = { path = "../reenergyse-device", features = ["ssh", "fake"] }

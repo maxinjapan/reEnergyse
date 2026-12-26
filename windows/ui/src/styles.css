@@ -1,0 +1,25 @@
+/* Entry point. Each per-concern file lives in `./styles/`; this file
+   exists so the existing `import "./styles.css"` in main.tsx keeps
+   working. Order matters: tokens.css ships the CSS variables and the
+   dark-mode overrides every later file references; animations declared
+   there are referenced by feedback / drawers / sync. */
+
+@import "./styles/tokens.css";
+@import "./styles/shell.css";
+@import "./styles/controls.css";
+@import "./styles/sidebar.css";
+@import "./styles/content.css";
+@import "./styles/statusbar.css";
+@import "./styles/drawers.css";
+@import "./styles/history.css";
+@import "./styles/feedback.css";
+@import "./styles/popover.css";
+@import "./styles/row-search.css";
+@import "./styles/sync.css";
+@import "./styles/cheatsheet.css";
+@import "./styles/thumbs.css";
+@import "./styles/select.css";
+@import "./styles/grid.css";
+@import "./styles/onboarding.css";
+@import "./styles/timeline.css";
+@import "./styles/palette.css";

@@ -1,0 +1,14 @@
+[package]
+name = "reenergyse-render"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "reEnergyse notebook rendering: parse reMarkable v6 .rm files and emit multi-page A4 PDFs."
+
+[dependencies]
+image = { workspace = true }
+lopdf = { workspace = true }
+printpdf = { workspace = true }
+rm-parser = { path = "../rm-parser" }
